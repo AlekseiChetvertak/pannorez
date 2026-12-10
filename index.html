@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PANNOREZ — Резные панно из дерева и металла</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- =========================================================
+       DYNAMIC ISLAND / ТИПОГРАФИЧЕСКИЙ ЗАГОЛОВОК PANNOREZ
+       ========================================================= -->
+  <header id="brandShell" class="brand-morph-shell" aria-label="Навигация PANNOREZ">
+    <h1 id="brandTitle" class="brand-title">
+      <span class="brand-char">P</span>
+      <span class="brand-char">A</span>
+      <span class="brand-char">N</span>
+      <span class="brand-char">N</span>
+      <span class="brand-char">O</span>
+      <span class="brand-char">R</span>
+      <span class="brand-char">E</span>
+      <span class="brand-char">Z</span>
+    </h1>
+
+    <div id="islandActions" class="island-actions">
+      <button id="islandToggleBtn" class="island-cta-btn" type="button">
+        Заказать
+      </button>
+    </div>
+  </header>
+
+  <!-- Выпадающая карточка Dynamic Island -->
+  <div id="islandDrawer" class="island-expanded-drawer" role="dialog" aria-label="Связаться с мастерской">
+    <div class="flex items-center justify-between mb-3">
+      <span class="font-mono-tech text-[11px] uppercase tracking-widest text-[#c59b6d]">Мастерская PANNOREZ</span>
+      <button id="closeDrawerBtn" type="button" class="font-mono-tech text-xs text-zinc-400 hover:text-white px-2.5 py-1 rounded-lg bg-white/5">
+        ✕
+      </button>
+    </div>
+
+    <p id="drawerContextNote" class="font-editorial italic text-lg text-zinc-200 leading-snug mb-4">
+      Монументальные резные панно из массива дерева и металла под архитектуру вашего пространства.
+    </p>
+
+    <div class="grid grid-cols-2 gap-2.5 font-mono-tech text-xs">
+      <a href="https://t.me/" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-[#f4f3f1] hover:bg-[#c59b6d] text-[#09090b] font-medium transition">
+        <span>Telegram</span>
+        <span>↗</span>
+      </a>
+      <button id="copyEmailBtn" type="button" class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-zinc-200 transition">
+        <span id="copyEmailLabel">studio@pannorez.art</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       СЦЕНА 1: ИНТРО И ЗАХВАТ ЭКРАНА
+       ========================================================= -->
+  <section id="heroSection" class="hero-wrapper">
+    <div class="hero-sticky">
+      <div class="intro-satellite" data-sat="0" style="width: 200px; height: 260px; top: 10%; left: 6%;"></div>
+      <div class="intro-satellite" data-sat="1" style="width: 220px; height: 165px; top: 12%; right: 7%;"></div>
+      <div class="intro-satellite" data-sat="2" style="width: 190px; height: 245px; bottom: 11%; left: 9%;"></div>
+      <div class="intro-satellite" data-sat="3" style="width: 215px; height: 215px; bottom: 10%; right: 8%;"></div>
+
+      <div id="heroFeatured" class="hero-featured-panel">
+        <div id="heroVignette" class="hero-featured-vignette"></div>
+      </div>
+
+      <div id="heroCaption" class="hero-caption">
+        <p class="font-mono-tech text-[11px] uppercase tracking-[0.28em] text-[#c59b6d] mb-1.5">
+          Массив дерева · Латунь · Воронёная сталь
+        </p>
+        <p class="font-editorial italic text-xl text-zinc-200">
+          Листайте вниз, чтобы войти в экспозицию
+        </p>
+        <div class="w-px h-7 bg-gradient-to-b from-[#c59b6d] to-transparent mx-auto mt-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       СЦЕНА 2: АРХИТЕКТУРНАЯ ЛЕНТА РАБОТ
+       ========================================================= -->
+  <section id="gallerySection" class="ribbon-section">
+    <div class="max-w-7xl mx-auto w-full px-6 md:px-12 mb-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div>
+        <span class="font-mono-tech text-xs uppercase tracking-[0.24em] text-[#c59b6d] block mb-2">
+          Экспозиция · 01 — 07
+        </span>
+        <h2 class="font-syne text-3xl md:text-5xl font-extrabold uppercase tracking-tight text-[#f4f3f1]">
+          Рельефы и металл
+        </h2>
+      </div>
+      <p class="font-editorial italic text-xl md:text-2xl text-zinc-300 max-w-md leading-snug">
+        Наведите на любое панно, чтобы развернуть его к свету, или потяните ленту. Нажмите для детального осмотра.
+      </p>
+    </div>
+
+    <div id="ribbonViewport" class="ribbon-viewport">
+      <div id="ribbonTrack" class="ribbon-track"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto w-full px-6 md:px-12 mt-4 flex items-center justify-between">
+      <div class="font-mono-tech text-xs text-zinc-500">
+        <span id="ribbonCounter" class="text-[#f4f3f1]">01</span> / 07
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button id="ribbonPrevBtn" type="button" class="font-mono-tech text-xs px-4 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 transition cursor-pointer">
+          ← Назад
+        </button>
+        <button id="ribbonNextBtn" type="button" class="font-mono-tech text-xs px-4 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 transition cursor-pointer">
+          Вперёд →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+     СЦЕНА 3: РАССЕЯННАЯ ВЕРТИКАЛЬНАЯ ГАЛЕРЕЯ
+     ========================================================= -->
+<section id="scatteredSection" class="scattered-section">
+  <div class="scattered-intro">
+    <span class="font-mono-tech text-xs uppercase tracking-[0.24em] text-[#c59b6d] block mb-3">
+      Экспозиция · 08 — 14
+    </span>
+    <h2 class="font-syne text-3xl md:text-5xl font-extrabold uppercase tracking-tight text-[#f4f3f1]">
+      Отражения
+    </h2>
+  </div>
+
+  <div id="scatteredStage" class="scattered-stage"></div>
+
+  <div class="scattered-cta">
+    <h3>Дальше — целое</h3>
+    <p class="scattered-cta__sub">Полный каталог и живой разговор о вашем пространстве.</p>
+    <div class="scattered-cta__buttons">
+      <button id="seeAllBtn" type="button" class="scattered-cta__btn scattered-cta__btn--primary">
+        Посмотреть все работы
+      </button>
+      <button id="requestCallBtn" type="button" class="scattered-cta__btn scattered-cta__btn--ghost">
+        Оставить заявку на звонок
+      </button>
+    </div>
+  </div>
+</section>
+
+  <!-- =========================================================
+       СЦЕНА 3: МАНИФЕСТ И ФУТЕР
+       ========================================================= -->
+  <footer class="border-t border-white/10 bg-[#070709] py-20 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+      <div class="md:col-span-7">
+        <p class="font-mono-tech text-xs uppercase tracking-[0.24em] text-[#c59b6d] mb-4">Философия материала</p>
+        <h2 class="font-syne text-2xl md:text-4xl font-bold text-[#f4f3f1] leading-tight mb-6">
+          Каждый удар стамески и след огня фиксируют время в массиве дерева.
+        </h2>
+        <p class="font-editorial text-xl md:text-2xl text-zinc-300 leading-relaxed max-w-2xl">
+          Работы PANNOREZ создаются вручную в единственном экземпляре. Глубокий рельеф меняет геометрию теней в течение дня — от утреннего скользящего света до вечерней архитектурной подсветки.
+        </p>
+      </div>
+
+      <div class="md:col-span-5 bg-[#0d0d0f] border border-white/10 rounded-3xl p-8">
+        <p class="font-mono-tech text-[11px] uppercase tracking-widest text-zinc-400 mb-2">Индивидуальный заказ</p>
+        <h3 class="font-syne text-xl font-bold text-white mb-3">Обсудить проект панно</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed mb-6">
+          Подберём породу дерева, сплав металла и масштаб под ваш интерьер. Подготовим визуализацию в пространстве.
+        </p>
+        <button id="footerOrderBtn" type="button" class="w-full py-3.5 px-5 rounded-full bg-[#f4f3f1] hover:bg-[#c59b6d] text-[#09090b] font-mono-tech font-medium text-xs uppercase tracking-wider transition cursor-pointer">
+          Связаться с автором
+        </button>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto mt-16 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between font-mono-tech text-xs text-zinc-500 gap-4">
+      <span>© 2026 PANNOREZ</span>
+      <span>РУЧНАЯ РЕЗЬБА · МАССИВ · МЕТАЛЛ</span>
+    </div>
+  </footer>
+
+  <!-- Полноэкранный каталог всех 14 работ -->
+<div id="allWorksOverlay" class="all-works-overlay" role="dialog" aria-modal="true" aria-label="Все работы">
+  <div class="all-works-overlay__inner">
+    <div class="all-works-overlay__header">
+      <div>
+        <span class="font-mono-tech text-[11px] uppercase tracking-[0.24em] text-[#c59b6d] block mb-2">Каталог · 14 работ</span>
+        <h2 class="font-syne text-2xl md:text-4xl font-extrabold uppercase tracking-tight text-[#f4f3f1]">Все работы</h2>
+      </div>
+      <button id="closeAllWorksBtn" type="button" class="all-works-overlay__close" aria-label="Закрыть">✕</button>
+    </div>
+    <div id="allWorksGrid" class="all-works-overlay__grid"></div>
+  </div>
+</div>
+
+  <!-- Модальное окно детального просмотра панно (Lightbox) -->
+  <div id="artworkModal" class="artwork-modal" role="dialog" aria-modal="true">
+    <div class="max-w-4xl w-full bg-[#0d0d0f] border border-white/15 rounded-3xl overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-12">
+      <div class="md:col-span-7 h-[340px] md:h-[520px] bg-black relative">
+        <img id="modalImage" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+      <div class="md:col-span-5 p-7 md:p-9 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span id="modalSeries" class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#c59b6d]">01 / 07</span>
+            <button id="closeModalBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-mono-tech text-xs flex items-center justify-center cursor-pointer">✕</button>
+          </div>
+          <h3 id="modalTitle" class="font-syne text-2xl font-bold text-white mb-2">Название</h3>
+          <p id="modalSpecs" class="font-mono-tech text-xs text-[#c59b6d] mb-5 leading-relaxed">Габариты и материалы</p>
+          <p id="modalDesc" class="font-editorial text-xl text-zinc-200 leading-relaxed">
+            Описание фактуры.
+          </p>
+        </div>
+
+        <div class="pt-6 mt-6 border-t border-white/10">
+          <button id="modalInquireBtn" type="button" class="w-full py-3.5 px-4 rounded-full bg-[#f4f3f1] hover:bg-[#c59b6d] text-[#09090b] font-mono-tech font-medium text-xs uppercase tracking-wider transition cursor-pointer">
+            Обсудить это панно
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODULES (порядок важен: data → island → modal → ribbon → hero → main)
+       ========================================================= -->
+  <script src="js/data.js"></script>
+  <script src="js/island.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/ribbon.js"></script>
+  <script src="js/scattered.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

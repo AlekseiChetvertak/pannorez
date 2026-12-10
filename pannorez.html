@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PANNOREZ — Резные панно из дерева и металла</title>
+
+  <!-- Google Fonts: Скульптурный Syne + редакционная антиква Cormorant Garamond + моноширинный JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    :root {
+      --bg-obsidian: #09090b;
+      --surface-dark: #0d0d0f;
+      --text-alabaster: #f4f3f1;
+      --text-muted: #8e8c88;
+      --accent-bronze: #c59b6d;
+      --accent-rust: #c85a32;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg-obsidian);
+      color: var(--text-alabaster);
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-syne {
+      font-family: 'Syne', sans-serif;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* =========================================================
+       1. HERO-СЦЕНА И ТИПОГРАФИЧЕСКИЙ МОРФИНГ В DYNAMIC ISLAND
+       ========================================================= */
+    .hero-wrapper {
+      position: relative;
+      height: 210vh;
+      width: 100%;
+    }
+
+    .hero-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Боковые работы в интро */
+    .intro-satellite {
+      position: absolute;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      will-change: transform, opacity;
+      z-index: 5;
+    }
+
+    .intro-satellite img,
+    .hero-featured-panel img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    /* Центральное панно, захватывающее весь экран */
+    .hero-featured-panel {
+      position: absolute;
+      width: 340px;
+      height: 440px;
+      border-radius: 16px;
+      overflow: hidden;
+      z-index: 10;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.12);
+      will-change: width, height, border-radius, transform, opacity;
+    }
+
+    .hero-featured-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(9, 9, 11, 0.18) 0%, rgba(9, 9, 11, 0.78) 100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Контейнер заголовка PANNOREZ -> Dynamic Island (никакого liquid glass!) */
+    .brand-morph-shell {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border-radius: 999px;
+      background-color: rgba(13, 13, 15, 0);
+      border: 1px solid rgba(255, 255, 255, 0);
+      mix-blend-mode: difference;
+      will-change: top, transform, padding, background-color, border-color;
+    }
+
+    /* Состояние когда плашка превратилась в Dynamic Island наверху */
+    .brand-morph-shell.is-island {
+      mix-blend-mode: normal;
+      background-color: #0d0d0f;
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
+    }
+
+    .brand-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.6rem, 8.6vw, 7.6rem);
+      letter-spacing: -0.03em;
+      line-height: 0.95;
+      color: var(--text-alabaster);
+      text-transform: uppercase;
+      white-space: nowrap;
+      display: flex;
+      user-select: none;
+    }
+
+    .brand-char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(48px);
+    }
+
+    /* Кнопка внутри Dynamic Island */
+    .island-actions {
+      display: flex;
+      align-items: center;
+      max-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      margin-left: 0;
+    }
+
+    .island-cta-btn {
+      background: var(--text-alabaster);
+      color: var(--bg-obsidian);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .island-cta-btn:hover {
+      background: var(--accent-bronze);
+      transform: scale(1.03);
+    }
+
+    /* Раскрывающаяся карточка контактов Dynamic Island */
+    .island-expanded-drawer {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px) scale(0.96);
+      width: min(92vw, 420px);
+      background: #0d0d0f;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: 22px;
+      z-index: 99;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.9);
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .island-expanded-drawer.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    .hero-caption {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      width: 90%;
+    }
+
+    /* =========================================================
+       2. 60FPS ГОРИЗОНТАЛЬНАЯ АРХИТЕКТУРНАЯ ЛЕНТА (GPU-ACCELERATED)
+       ========================================================= */
+    .ribbon-section {
+      position: relative;
+      min-height: 100vh;
+      padding: 115px 0 95px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 45%, #131210 0%, #09090b 75%);
+    }
+
+    /* Сцена ленты без тяжелых preserve-3d цепочек и reflection */
+    .ribbon-viewport {
+      position: relative;
+      width: 100%;
+      padding: 36px 0;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .ribbon-viewport:active {
+      cursor: grabbing;
+    }
+
+    .ribbon-track {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      padding-left: max(24px, 8vw);
+      padding-right: max(24px, 8vw);
+      width: max-content;
+      will-change: transform;
+    }
+
+    /* Карточка панно — лёгкий 3D-разворот через perspective() на самой карточке */
+    .panel-item {
+      position: relative;
+      width: 300px;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: opacity 0.35s ease;
+      will-change: transform, opacity;
+    }
+
+    @media (min-width: 768px) {
+      .panel-item {
+        width: 340px;
+      }
+    }
+
+    .panel-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #121215;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      transform: perspective(1000px) rotateY(-16deg) scale(0.95);
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.55s ease;
+      will-change: transform;
+    }
+
+    .panel-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Металлический световой блик при фокусе */
+    .panel-sheen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 25%,
+        rgba(255, 240, 220, 0.16) 50%,
+        transparent 75%
+      );
+      transform: translateX(-100%);
+      transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    /* Состояние фокуса (наведение или активный выбор) */
+    .ribbon-track.has-focus .panel-item:not(.is-focused) {
+      opacity: 0.42;
+    }
+
+    .panel-item.is-focused .panel-frame,
+    .panel-item:hover .panel-frame {
+      transform: perspective(1000px) rotateY(0deg) scale(1.05);
+      box-shadow:
+        0 34px 75px rgba(0, 0, 0, 0.92),
+        0 0 0 1px rgba(197, 155, 109, 0.55);
+    }
+
+    .panel-item.is-focused .panel-frame img,
+    .panel-item:hover .panel-frame img {
+      transform: scale(1.03);
+    }
+
+    .panel-item.is-focused .panel-sheen,
+    .panel-item:hover .panel-sheen {
+      transform: translateX(100%);
+    }
+
+    /* Музейная табличка под каждой работой */
+    .panel-plaque {
+      margin-top: 18px;
+      padding-left: 2px;
+      transform: translateY(4px);
+      opacity: 0.72;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .panel-item.is-focused .panel-plaque,
+    .panel-item:hover .panel-plaque {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Модальное окно детального просмотра (Lightbox) */
+    .artwork-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(9, 9, 11, 0.94);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .artwork-modal.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       DYNAMIC ISLAND / ТИПОГРАФИЧЕСКИЙ ЗАГОЛОВОК PANNOREZ
+       ========================================================= -->
+  <header id="brandShell" class="brand-morph-shell" aria-label="Навигация PANNOREZ">
+    <h1 id="brandTitle" class="brand-title">
+      <span class="brand-char">P</span>
+      <span class="brand-char">A</span>
+      <span class="brand-char">N</span>
+      <span class="brand-char">N</span>
+      <span class="brand-char">O</span>
+      <span class="brand-char">R</span>
+      <span class="brand-char">E</span>
+      <span class="brand-char">Z</span>
+    </h1>
+
+    <div id="islandActions" class="island-actions">
+      <button id="islandToggleBtn" class="island-cta-btn" type="button">
+        Заказать
+      </button>
+    </div>
+  </header>
+
+  <!-- Выпадающая карточка Dynamic Island -->
+  <div id="islandDrawer" class="island-expanded-drawer" role="dialog" aria-label="Связаться с мастерской">
+    <div class="flex items-center justify-between mb-3">
+      <span class="font-mono-tech text-[11px] uppercase tracking-widest text-[#c59b6d]">Мастерская PANNOREZ</span>
+      <button id="closeDrawerBtn" type="button" class="font-mono-tech text-xs text-zinc-400 hover:text-white px-2.5 py-1 rounded-lg bg-white/5">
+        ✕
+      </button>
+    </div>
+
+    <p id="drawerContextNote" class="font-editorial italic text-lg text-zinc-200 leading-snug mb-4">
+      Монументальные резные панно из массива дерева и металла под архитектуру вашего пространства.
+    </p>
+
+    <div class="grid grid-cols-2 gap-2.5 font-mono-tech text-xs">
+      <a href="https://t.me/" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-[#f4f3f1] hover:bg-[#c59b6d] text-[#09090b] font-medium transition">
+        <span>Telegram</span>
+        <span>↗</span>
+      </a>
+      <button id="copyEmailBtn" type="button" class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-zinc-200 transition">
+        <span id="copyEmailLabel">studio@pannorez.art</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       СЦЕНА 1: ИНТРО И ЗАХВАТ ЭКРАНА
+       ========================================================= -->
+  <section id="heroSection" class="hero-wrapper">
+    <div class="hero-sticky">
+      <!-- Боковые работы, выплывающие с краёв экрана -->
+      <div class="intro-satellite" data-sat="0" style="width: 200px; height: 260px; top: 10%; left: 6%;"></div>
+      <div class="intro-satellite" data-sat="1" style="width: 220px; height: 165px; top: 12%; right: 7%;"></div>
+      <div class="intro-satellite" data-sat="2" style="width: 190px; height: 245px; bottom: 11%; left: 9%;"></div>
+      <div class="intro-satellite" data-sat="3" style="width: 215px; height: 215px; bottom: 10%; right: 8%;"></div>
+
+      <!-- Центральная работа, захватывающая весь экран -->
+      <div id="heroFeatured" class="hero-featured-panel">
+        <div id="heroVignette" class="hero-featured-vignette"></div>
+      </div>
+
+      <!-- Нижний титр и подсказка скролла -->
+      <div id="heroCaption" class="hero-caption">
+        <p class="font-mono-tech text-[11px] uppercase tracking-[0.28em] text-[#c59b6d] mb-1.5">
+          Массив дерева · Латунь · Воронёная сталь
+        </p>
+        <p class="font-editorial italic text-xl text-zinc-200">
+          Листайте вниз, чтобы войти в экспозицию
+        </p>
+        <div class="w-px h-7 bg-gradient-to-b from-[#c59b6d] to-transparent mx-auto mt-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       СЦЕНА 2: АРХИТЕКТУРНАЯ ЛЕНТА РАБОТ (60 FPS)
+       ========================================================= -->
+  <section id="gallerySection" class="ribbon-section">
+    <div class="max-w-7xl mx-auto w-full px-6 md:px-12 mb-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div>
+        <span class="font-mono-tech text-xs uppercase tracking-[0.24em] text-[#c59b6d] block mb-2">
+          Экспозиция · 01 — 07
+        </span>
+        <h2 class="font-syne text-3xl md:text-5xl font-extrabold uppercase tracking-tight text-[#f4f3f1]">
+          Рельефы и металл
+        </h2>
+      </div>
+      <p class="font-editorial italic text-xl md:text-2xl text-zinc-300 max-w-md leading-snug">
+        Наведите на любое панно, чтобы развернуть его к свету, или потяните ленту. Нажмите для детального осмотра.
+      </p>
+    </div>
+
+    <!-- Горизонтальная плавная лента панно -->
+    <div id="ribbonViewport" class="ribbon-viewport">
+      <div id="ribbonTrack" class="ribbon-track">
+        <!-- Карточки генерируются из кэшированных изображений -->
+      </div>
+    </div>
+
+    <!-- Нижняя панель навигации по ленте -->
+    <div class="max-w-7xl mx-auto w-full px-6 md:px-12 mt-4 flex items-center justify-between">
+      <div class="font-mono-tech text-xs text-zinc-500">
+        <span id="ribbonCounter" class="text-[#f4f3f1]">01</span> / 07
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button id="ribbonPrevBtn" type="button" class="font-mono-tech text-xs px-4 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 transition cursor-pointer">
+          ← Назад
+        </button>
+        <button id="ribbonNextBtn" type="button" class="font-mono-tech text-xs px-4 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 transition cursor-pointer">
+          Вперёд →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       СЦЕНА 3: МАНИФЕСТ И ФУТЕР
+       ========================================================= -->
+  <footer class="border-t border-white/10 bg-[#070709] py-20 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+      <div class="md:col-span-7">
+        <p class="font-mono-tech text-xs uppercase tracking-[0.24em] text-[#c59b6d] mb-4">Философия материала</p>
+        <h2 class="font-syne text-2xl md:text-4xl font-bold text-[#f4f3f1] leading-tight mb-6">
+          Каждый удар стамески и след огня фиксируют время в массиве дерева.
+        </h2>
+        <p class="font-editorial text-xl md:text-2xl text-zinc-300 leading-relaxed max-w-2xl">
+          Работы PANNOREZ создаются вручную в единственном экземпляре. Глубокий рельеф меняет геометрию теней в течение дня — от утреннего скользящего света до вечерней архитектурной подсветки.
+        </p>
+      </div>
+
+      <div class="md:col-span-5 bg-[#0d0d0f] border border-white/10 rounded-3xl p-8">
+        <p class="font-mono-tech text-[11px] uppercase tracking-widest text-zinc-400 mb-2">Индивидуальный заказ</p>
+        <h3 class="font-syne text-xl font-bold text-white mb-3">Обсудить проект панно</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed mb-6">
+          Подберём породу дерева, сплав металла и масштаб под ваш интерьер. Подготовим визуализацию в пространстве.
+        </p>
+        <button id="footerOrderBtn" type="button" class="w-full py-3.5 px-5 rounded-full bg-[#f4f3f1] hover:bg-[#c59b6d] text-[#09090b] font-mono-tech font-medium text-xs uppercase tracking-wider transition cursor-pointer">
+          Связаться с автором
+        </button>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto mt-16 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between font-mono-tech text-xs text-zinc-500 gap-4">
+      <span>© 2026 PANNOREZ</span>
+      <span>РУЧНАЯ РЕЗЬБА · МАССИВ · МЕТАЛЛ</span>
+    </div>
+  </footer>
+
+  <!-- Модальное окно детального просмотра панно (Lightbox) -->
+  <div id="artworkModal" class="artwork-modal" role="dialog" aria-modal="true">
+    <div class="max-w-4xl w-full bg-[#0d0d0f] border border-white/15 rounded-3xl overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-12">
+      <div class="md:col-span-7 h-[340px] md:h-[520px] bg-black relative">
+        <img id="modalImage" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+      <div class="md:col-span-5 p-7 md:p-9 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span id="modalSeries" class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#c59b6d]">01 / 07</span>
+            <button id="closeModalBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-mono-tech text-xs flex items-center justify-center cursor-pointer">✕</button>
+          </div>
+          <h3 id="modalTitle" class="font-syne text-2xl font-bold text-white mb-2">Название</h3>
+          <p id="modalSpecs" class="font-mono-tech text-xs text-[#c59b6d] mb-5 leading-relaxed">Габариты и материалы</p>
+          <p id="modalDesc" class="font-editorial text-xl text-zinc-200 leading-relaxed">
+            Описание фактуры.
+          </p>
+        </div>
+
+        <div class="pt-6 mt-6 border-t border-white/10">
+          <button id="modalInquireBtn" type="button" class="w-full py-3.5 px-4 rounded-full bg-[#f4f3f1] hover:bg-[#c59b6d] text-[#09090b] font-mono-tech font-medium text-xs uppercase tracking-wider transition cursor-pointer">
+            Обсудить это панно
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // =========================================================================
+    // 1. БАЗА ДАННЫХ РАБОТ + ОДНОКРАТНАЯ ГЕНЕРАЦИЯ И КЭШИРОВАНИЕ В DATA URL
+    // =========================================================================
+    const ARTWORKS = [
+      {
+        id: 0,
+        num: "01",
+        series: "Серия «Монолит»",
+        title: "Солнечное затмение",
+        materials: "Обожжённый дуб, латунь",
+        dimensions: "190 × 130 × 7 см",
+        desc: "Радиальная ручная резьба по глубоко обожжённому массиву дуба с инкрустацией диска из тёплой брашированной латуни.",
+        style: "radial-brass"
+      },
+      {
+        id: 1,
+        num: "02",
+        series: "Серия «Разлом»",
+        title: "Тектонический шов",
+        materials: "Морёный ясень, воронёная сталь",
+        dimensions: "220 × 110 × 6 см",
+        desc: "Вертикальные каньоны, выбранные стамеской вручную, рассечены диагональной вставкой из холодной стали.",
+        style: "vertical-steel"
+      },
+      {
+        id: 2,
+        num: "03",
+        series: "Серия «Кора»",
+        title: "Горизонт событий",
+        materials: "Карагач, патинированная медь",
+        dimensions: "160 × 160 × 8 см",
+        desc: "Слоистый рельеф, передающий фактуру застывшей лавы и древесной коры, с медным ядром в центре композиции.",
+        style: "strata-copper"
+      },
+      {
+        id: 3,
+        num: "04",
+        series: "Серия «Геометрия»",
+        title: "Тотем IV",
+        materials: "Термоясень, чернёная бронза",
+        dimensions: "200 × 95 × 5.5 см",
+        desc: "Ритмичные ступенчатые грани, создающие жёсткую графику светотени при боковом архитектурном освещении.",
+        style: "totem-bronze"
+      },
+      {
+        id: 4,
+        num: "05",
+        series: "Серия «Стихия»",
+        title: "Чёрный прилив",
+        materials: "Дуб Якисуги, титан",
+        dimensions: "185 × 125 × 6.5 см",
+        desc: "Волнообразная выборка массива с металлическим гребнем, переливающимся холодным серебром.",
+        style: "waves-titanium"
+      },
+      {
+        id: 5,
+        num: "06",
+        series: "Серия «Монолит»",
+        title: "Осколок метеорита",
+        materials: "Орех, кованое железо",
+        dimensions: "150 × 150 × 9 см",
+        desc: "Контраст бархатного тёмного ореха и грубой фактуры кованого железа с глубокими кратерами.",
+        style: "crater-iron"
+      },
+      {
+        id: 6,
+        num: "07",
+        series: "Серия «Сакральное»",
+        title: "Золотое сечение",
+        materials: "Старый дуб, сусальная латунь",
+        dimensions: "210 × 140 × 6 см",
+        desc: "Архитектурное панно с глубокими концентрическими бороздами и золотистыми прожилками металла.",
+        style: "grid-gold"
+      }
+    ];
+
+    // Генерируем текстуры один раз при загрузке и сохраняем как статичные PNG DataURL
+    function generateCachedTexture(style, width = 720, height = 960) {
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+
+      const baseGrad = ctx.createLinearGradient(0, 0, width, height);
+      baseGrad.addColorStop(0, '#181310');
+      baseGrad.addColorStop(0.5, '#0c0a09');
+      baseGrad.addColorStop(1, '#1c1511');
+      ctx.fillStyle = baseGrad;
+      ctx.fillRect(0, 0, width, height);
+
+      // Волокна дерева
+      for (let i = 0; i < 150; i++) {
+        const y = (height / 150) * i;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        for (let x = 0; x <= width; x += 30) {
+          const wave = Math.sin(x * 0.012 + i * 0.25) * 6 + Math.cos(i * 0.4) * 3;
+          ctx.lineTo(x, y + wave);
+        }
+        ctx.strokeStyle = i % 3 === 0 ? 'rgba(0,0,0,0.65)' : 'rgba(65, 47, 33, 0.24)';
+        ctx.lineWidth = (i % 4 === 0) ? 3 : 1.2;
+        ctx.stroke();
+      }
+
+      ctx.save();
+      if (style === 'radial-brass') {
+        const cx = width * 0.52, cy = height * 0.46;
+        for (let r = 270; r > 45; r -= 16) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.strokeStyle = r % 32 === 0 ? 'rgba(0,0,0,0.82)' : 'rgba(98, 70, 45, 0.35)';
+          ctx.lineWidth = 5.5;
+          ctx.stroke();
+        }
+        const metalGrad = ctx.createLinearGradient(cx - 100, cy - 100, cx + 100, cy + 100);
+        metalGrad.addColorStop(0, '#e6c292');
+        metalGrad.addColorStop(0.45, '#9d7444');
+        metalGrad.addColorStop(1, '#4a331b');
+        ctx.beginPath();
+        ctx.arc(cx, cy, 102, 0, Math.PI * 2);
+        ctx.fillStyle = metalGrad;
+        ctx.shadowColor = 'rgba(0,0,0,0.9)';
+        ctx.shadowBlur = 28;
+        ctx.fill();
+      } else if (style === 'vertical-steel') {
+        for (let x = 20; x < width; x += 20) {
+          ctx.fillStyle = x % 40 === 0 ? 'rgba(0,0,0,0.78)' : 'rgba(72, 54, 40, 0.25)';
+          ctx.fillRect(x, 0, 8, height);
+        }
+        ctx.translate(width * 0.5, height * 0.5);
+        ctx.rotate(-0.32);
+        const steelGrad = ctx.createLinearGradient(-45, -height, 45, height);
+        steelGrad.addColorStop(0, '#5a6068');
+        steelGrad.addColorStop(0.5, '#c2cad2');
+        steelGrad.addColorStop(1, '#292d33');
+        ctx.fillStyle = steelGrad;
+        ctx.shadowColor = 'rgba(0,0,0,0.95)';
+        ctx.shadowBlur = 32;
+        ctx.fillRect(-38, -height, 76, height * 2);
+      } else if (style === 'strata-copper') {
+        for (let y = 35; y < height; y += 26) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.bezierCurveTo(width * 0.3, y - 40, width * 0.7, y + 40, width, y);
+          ctx.strokeStyle = 'rgba(0,0,0,0.85)';
+          ctx.lineWidth = 9;
+          ctx.stroke();
+        }
+        const copper = ctx.createLinearGradient(width * 0.25, height * 0.3, width * 0.75, height * 0.7);
+        copper.addColorStop(0, '#db8b65');
+        copper.addColorStop(0.5, '#8c4427');
+        copper.addColorStop(1, '#3b190d');
+        ctx.fillStyle = copper;
+        ctx.fillRect(width * 0.28, height * 0.34, width * 0.44, height * 0.32);
+      } else if (style === 'totem-bronze') {
+        for (let k = 0; k < 6; k++) {
+          const pad = 52 + k * 42;
+          ctx.strokeStyle = k % 2 === 0 ? 'rgba(0,0,0,0.85)' : 'rgba(125, 92, 58, 0.34)';
+          ctx.lineWidth = 11;
+          ctx.strokeRect(pad, pad * 1.2, width - pad * 2, height - pad * 2.4);
+        }
+        ctx.fillStyle = '#b88c5a';
+        ctx.fillRect(width * 0.46, height * 0.18, width * 0.08, height * 0.64);
+      } else if (style === 'waves-titanium') {
+        for (let y = 0; y < height; y += 18) {
+          ctx.beginPath();
+          for (let x = 0; x <= width; x += 18) {
+            const yy = y + Math.sin(x * 0.014 + y * 0.02) * 20;
+            if (x === 0) ctx.moveTo(x, yy);
+            else ctx.lineTo(x, yy);
+          }
+          ctx.strokeStyle = 'rgba(0,0,0,0.78)';
+          ctx.lineWidth = 6;
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.arc(width * 0.62, height * 0.5, 175, 0.6, Math.PI * 1.65);
+        ctx.strokeStyle = '#d3dae2';
+        ctx.lineWidth = 20;
+        ctx.stroke();
+      } else if (style === 'crater-iron') {
+        const iron = ctx.createRadialGradient(width * 0.5, height * 0.5, 25, width * 0.5, height * 0.5, 240);
+        iron.addColorStop(0, '#72767c');
+        iron.addColorStop(0.6, '#2b2d30');
+        iron.addColorStop(1, '#111214');
+        ctx.fillStyle = iron;
+        ctx.fillRect(width * 0.22, height * 0.26, width * 0.56, height * 0.48);
+        ctx.strokeStyle = '#c59b6d';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(width * 0.22, height * 0.26, width * 0.56, height * 0.48);
+      } else {
+        for (let i = 0; i < 9; i++) {
+          ctx.beginPath();
+          ctx.moveTo(width * (0.15 + i * 0.08), 0);
+          ctx.lineTo(width * (0.25 + i * 0.07), height);
+          ctx.strokeStyle = i === 4 ? '#ddb580' : 'rgba(0,0,0,0.82)';
+          ctx.lineWidth = i === 4 ? 7 : 14;
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+
+      const lightOverlay = ctx.createLinearGradient(0, 0, width, height);
+      lightOverlay.addColorStop(0, 'rgba(255, 232, 204, 0.14)');
+      lightOverlay.addColorStop(0.5, 'rgba(0, 0, 0, 0)');
+      lightOverlay.addColorStop(1, 'rgba(0, 0, 0, 0.65)');
+      ctx.fillStyle = lightOverlay;
+      ctx.fillRect(0, 0, width, height);
+
+      return canvas.toDataURL('image/jpeg', 0.9);
+    }
+
+    // Кэшируем все 7 изображений при старте
+    ARTWORKS.forEach((art) => {
+      art.imageUrl = generateCachedTexture(art.style, 720, 960);
+    });
+
+    // =========================================================================
+    // 2. ИНТРО-ХОРЕОГРАФИЯ И МОРФИНГ В DYNAMIC ISLAND
+    // =========================================================================
+    const heroFeatured = document.getElementById('heroFeatured');
+    const featuredImg = document.createElement('img');
+    featuredImg.src = ARTWORKS[0].imageUrl;
+    featuredImg.alt = ARTWORKS[0].title;
+    heroFeatured.prepend(featuredImg);
+
+    const satellites = document.querySelectorAll('.intro-satellite');
+    satellites.forEach((sat, idx) => {
+      const img = document.createElement('img');
+      const art = ARTWORKS[(idx + 1) % ARTWORKS.length];
+      img.src = art.imageUrl;
+      img.alt = art.title;
+      sat.appendChild(img);
+    });
+
+    const brandShell = document.getElementById('brandShell');
+    const brandTitle = document.getElementById('brandTitle');
+    const brandChars = document.querySelectorAll('.brand-char');
+    const heroVignette = document.getElementById('heroVignette');
+    const heroCaption = document.getElementById('heroCaption');
+    const islandActions = document.getElementById('islandActions');
+
+    gsap.set(heroFeatured, { scale: 0.74, opacity: 0, y: 40 });
+    gsap.set(satellites[0], { x: -240, y: -110, rotation: -10, opacity: 0 });
+    gsap.set(satellites[1], { x: 240, y: -95, rotation: 9, opacity: 0 });
+    gsap.set(satellites[2], { x: -210, y: 130, rotation: 7, opacity: 0 });
+    gsap.set(satellites[3], { x: 225, y: 120, rotation: -8, opacity: 0 });
+
+    const introTl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+    introTl.to(brandChars, {
+      opacity: 1,
+      y: 0,
+      duration: 0.9,
+      stagger: 0.045
+    }, 0.15)
+    .to(satellites, {
+      x: 0,
+      y: 0,
+      opacity: 0.9,
+      duration: 1.2,
+      stagger: 0.07
+    }, 0.32)
+    .to(heroFeatured, {
+      opacity: 1,
+      scale: 0.88,
+      y: 0,
+      duration: 1.1
+    }, 0.38)
+    .to(satellites, {
+      opacity: 0,
+      scale: 1.22,
+      duration: 0.85,
+      ease: "power2.inOut"
+    }, 1.7)
+    .to(heroFeatured, {
+      width: "100vw",
+      height: "100vh",
+      borderRadius: "0px",
+      scale: 1,
+      duration: 1.2,
+      ease: "expo.inOut"
+    }, 1.75)
+    .to(heroVignette, {
+      opacity: 1,
+      duration: 1.0
+    }, 1.95)
+    .to(heroCaption, {
+      opacity: 1,
+      y: -6,
+      duration: 0.75
+    }, 2.35);
+
+    // Скролл-морфинг PANNOREZ в компактный Dynamic Island
+    const isMobile = () => window.innerWidth < 640;
+
+    ScrollTrigger.create({
+      trigger: "#heroSection",
+      start: "top top",
+      end: "bottom top",
+      scrub: 0.5,
+      onUpdate: (self) => {
+        if (self.progress > 0.35) {
+          brandShell.classList.add('is-island');
+        } else {
+          brandShell.classList.remove('is-island');
+        }
+      }
+    });
+
+    const islandScrollTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: "#heroSection",
+        start: "top top",
+        end: "bottom top",
+        scrub: 0.5
+      }
+    });
+
+    islandScrollTl
+      .to(heroCaption, { opacity: 0, y: -16, duration: 0.2 }, 0)
+      .to(brandShell, {
+        top: "18px",
+        yPercent: 0,
+        y: 0,
+        padding: "8px 10px 8px 20px",
+        duration: 1,
+        ease: "power2.inOut"
+      }, 0.05)
+      .to(brandTitle, {
+        fontSize: isMobile() ? "0.95rem" : "1.1rem",
+        letterSpacing: "0.08em",
+        duration: 1,
+        ease: "power2.inOut"
+      }, 0.05)
+      .to(islandActions, {
+        maxWidth: "150px",
+        opacity: 1,
+        marginLeft: "14px",
+        duration: 0.55,
+        ease: "power2.out"
+      }, 0.45);
+
+    // Логика Dynamic Island Drawer
+    const islandToggleBtn = document.getElementById('islandToggleBtn');
+    const islandDrawer = document.getElementById('islandDrawer');
+    const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+    const drawerContextNote = document.getElementById('drawerContextNote');
+    const footerOrderBtn = document.getElementById('footerOrderBtn');
+    const modalInquireBtn = document.getElementById('modalInquireBtn');
+
+    let currentModalArtwork = null;
+
+    function openIslandDrawer(customNote) {
+      if (customNote) {
+        drawerContextNote.textContent = customNote;
+      } else {
+        drawerContextNote.textContent = "Монументальные резные панно из массива дерева и металла под архитектуру вашего пространства.";
+      }
+      islandDrawer.classList.add('is-open');
+    }
+
+    function closeIslandDrawer() {
+      islandDrawer.classList.remove('is-open');
+    }
+
+    islandToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (islandDrawer.classList.contains('is-open')) {
+        closeIslandDrawer();
+      } else {
+        openIslandDrawer();
+      }
+    });
+
+    closeDrawerBtn.addEventListener('click', closeIslandDrawer);
+
+    footerOrderBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(() => openIslandDrawer(), 450);
+    });
+
+    modalInquireBtn.addEventListener('click', () => {
+      const art = currentModalArtwork;
+      closeArtworkModal();
+      const note = art
+        ? `Запрос по работе «${art.title}» (${art.materials} · ${art.dimensions}).`
+        : null;
+      openIslandDrawer(note);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!islandDrawer.contains(e.target) && !brandShell.contains(e.target)) {
+        closeIslandDrawer();
+      }
+    });
+
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const copyEmailLabel = document.getElementById('copyEmailLabel');
+    copyEmailBtn.addEventListener('click', () => {
+      const tempInput = document.createElement('input');
+      tempInput.value = 'studio@pannorez.art';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      copyEmailLabel.textContent = 'Скопировано ✓';
+      setTimeout(() => {
+        copyEmailLabel.textContent = 'studio@pannorez.art';
+      }, 2000);
+    });
+
+    // =========================================================================
+    // 3. 60FPS ГОРИЗОНТАЛЬНАЯ ЛЕНТА ПАННО (GPU TRANSLATE3D + ИНЕРЦИЯ)
+    // =========================================================================
+    const ribbonViewport = document.getElementById('ribbonViewport');
+    const ribbonTrack = document.getElementById('ribbonTrack');
+    const ribbonCounter = document.getElementById('ribbonCounter');
+    const ribbonPrevBtn = document.getElementById('ribbonPrevBtn');
+    const ribbonNextBtn = document.getElementById('ribbonNextBtn');
+
+    const panelElements = [];
+
+    ARTWORKS.forEach((art, idx) => {
+      const item = document.createElement('article');
+      item.className = 'panel-item';
+      item.dataset.index = idx;
+
+      item.innerHTML = `
+        <div class="panel-frame">
+          <img src="${art.imageUrl}" alt="${art.title}" loading="lazy" />
+          <div class="panel-sheen"></div>
+        </div>
+        <div class="panel-plaque">
+          <div class="flex items-center justify-between font-mono-tech text-[11px] text-[#c59b6d] mb-1">
+            <span>${art.num} / 07</span>
+            <span>${art.dimensions}</span>
+          </div>
+          <h3 class="font-syne text-lg font-bold text-[#f4f3f1] leading-snug">${art.title}</h3>
+          <p class="font-editorial italic text-base text-zinc-400">${art.materials}</p>
+        </div>
+      `;
+
+      ribbonTrack.appendChild(item);
+      panelElements.push(item);
+
+      // Наведение мыши: мягко акцентируем выбранную работу и притормаживаем автоход
+      item.addEventListener('mouseenter', () => {
+        if (ribbonState.isDragging) return;
+        ribbonState.isHovered = true;
+        ribbonTrack.classList.add('has-focus');
+        panelElements.forEach(el => el.classList.remove('is-focused'));
+        item.classList.add('is-focused');
+        ribbonCounter.textContent = art.num;
+      });
+
+      item.addEventListener('mouseleave', () => {
+        ribbonState.isHovered = false;
+        ribbonTrack.classList.remove('has-focus');
+        item.classList.remove('is-focused');
+      });
+
+      // Клик открывает полноэкранный Lightbox (если не было перетаскивания)
+      item.addEventListener('click', () => {
+        if (ribbonState.dragMoved > 8) return;
+        openArtworkModal(idx);
+      });
+    });
+
+    // Физика плавного движения ленты (через единый GPU transform translate3d)
+    const ribbonState = {
+      currentX: 0,
+      targetX: 0,
+      maxScroll: 0,
+      isHovered: false,
+      isDragging: false,
+      dragStartX: 0,
+      dragStartTargetX: 0,
+      dragMoved: 0,
+      autoDirection: -1, // -1 едем влево, 1 вправо
+      autoSpeed: 0.45
+    };
+
+    function recalcBounds() {
+      const trackWidth = ribbonTrack.scrollWidth;
+      const viewWidth = ribbonViewport.clientWidth;
+      ribbonState.maxScroll = Math.max(0, trackWidth - viewWidth);
+      ribbonState.targetX = Math.max(-ribbonState.maxScroll, Math.min(0, ribbonState.targetX));
+    }
+
+    window.addEventListener('resize', recalcBounds);
+    recalcBounds();
+
+    // Drag мышью и пальцем
+    ribbonViewport.addEventListener('pointerdown', (e) => {
+      ribbonState.isDragging = true;
+      ribbonState.dragStartX = e.clientX;
+      ribbonState.dragStartTargetX = ribbonState.targetX;
+      ribbonState.dragMoved = 0;
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!ribbonState.isDragging) return;
+      const dx = e.clientX - ribbonState.dragStartX;
+      ribbonState.dragMoved = Math.abs(dx);
+      ribbonState.targetX = Math.max(-ribbonState.maxScroll, Math.min(0, ribbonState.dragStartTargetX + dx * 1.25));
+    });
+
+    window.addEventListener('pointerup', () => {
+      ribbonState.isDragging = false;
+    });
+
+    // Горизонтальный скролл колесом мыши / трекпадом
+    ribbonViewport.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) {
+        e.preventDefault();
+        const delta = e.deltaX || e.deltaY;
+        ribbonState.targetX = Math.max(-ribbonState.maxScroll, Math.min(0, ribbonState.targetX - delta));
+      }
+    }, { passive: false });
+
+    // Кнопки Вперёд / Назад
+    function stepRibbon(direction) {
+      const stepSize = window.innerWidth < 768 ? 336 : 376;
+      ribbonState.targetX = Math.max(-ribbonState.maxScroll, Math.min(0, ribbonState.targetX - direction * stepSize));
+    }
+
+    ribbonPrevBtn.addEventListener('click', () => stepRibbon(-1));
+    ribbonNextBtn.addEventListener('click', () => stepRibbon(1));
+
+    // Единый 60fps цикл через GSAP Ticker (никакого layout thrashing!)
+    gsap.ticker.add(() => {
+      if (ribbonState.maxScroll <= 0) recalcBounds();
+
+      // Лёгкий автоматический дрейф, когда пользователь не взаимодействует с лентой
+      if (!ribbonState.isHovered && !ribbonState.isDragging && ribbonState.maxScroll > 0) {
+        ribbonState.targetX += ribbonState.autoSpeed * ribbonState.autoDirection;
+        if (ribbonState.targetX <= -ribbonState.maxScroll) {
+          ribbonState.targetX = -ribbonState.maxScroll;
+          ribbonState.autoDirection = 1;
+        } else if (ribbonState.targetX >= 0) {
+          ribbonState.targetX = 0;
+          ribbonState.autoDirection = -1;
+        }
+      }
+
+      // Плавная интерполяция позиции
+      ribbonState.currentX += (ribbonState.targetX - ribbonState.currentX) * 0.085;
+      ribbonTrack.style.transform = `translate3d(${ribbonState.currentX.toFixed(2)}px, 0, 0)`;
+
+      // Обновляем счётчик текущей работы в центре экрана при свободном движении
+      if (!ribbonState.isHovered && ribbonState.maxScroll > 0) {
+        const progress = Math.abs(ribbonState.currentX) / ribbonState.maxScroll;
+        const activeIdx = Math.min(ARTWORKS.length - 1, Math.round(progress * (ARTWORKS.length - 1)));
+        ribbonCounter.textContent = ARTWORKS[activeIdx].num;
+      }
+    });
+
+    // =========================================================================
+    // 4. МОДАЛЬНОЕ ОКНО ДЕТАЛЬНОГО ОСМОТРА (LIGHTBOX)
+    // =========================================================================
+    const artworkModal = document.getElementById('artworkModal');
+    const modalImage = document.getElementById('modalImage');
+    const modalSeries = document.getElementById('modalSeries');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSpecs = document.getElementById('modalSpecs');
+    const modalDesc = document.getElementById('modalDesc');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    function openArtworkModal(index) {
+      const art = ARTWORKS[index];
+      currentModalArtwork = art;
+
+      modalImage.src = art.imageUrl;
+      modalImage.alt = art.title;
+      modalSeries.textContent = `${art.num} / 07 · ${art.series}`;
+      modalTitle.textContent = art.title;
+      modalSpecs.textContent = `${art.materials} • ${art.dimensions}`;
+      modalDesc.textContent = art.desc;
+
+      artworkModal.classList.add('is-open');
+    }
+
+    function closeArtworkModal() {
+      artworkModal.classList.remove('is-open');
+    }
+
+    closeModalBtn.addEventListener('click', closeArtworkModal);
+    artworkModal.addEventListener('click', (e) => {
+      if (e.target === artworkModal) closeArtworkModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeArtworkModal();
+        closeIslandDrawer();
+      }
+    });
+  </script>
+</body>
+</html>
