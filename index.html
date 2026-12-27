@@ -10,8 +10,42 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
+  <!-- Anti-FOUC: ставим тему до рендера -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var system = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.dataset.theme = saved || system;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: 'var(--bg-obsidian)',
+            surface: 'var(--surface-dark)',
+            deep: 'var(--surface-deep)',
+            ink: 'var(--text-alabaster)',
+            soft: 'var(--text-soft)',
+            muted: 'var(--text-muted)',
+            accent: 'var(--accent-bronze)',
+            line: 'var(--border-subtle)',
+            faint: 'var(--faint)',
+            faint2: 'var(--faint-2)',
+            faint3: 'var(--faint-3)'
+          }
+        }
+      }
+    };
+  </script>
 
   <!-- GSAP & ScrollTrigger -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -21,6 +55,7 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Переключить тему">◐</button>
 
   <!-- =========================================================
        DYNAMIC ISLAND / ТИПОГРАФИЧЕСКИЙ ЗАГОЛОВОК PANNOREZ
@@ -82,15 +117,14 @@
         <div id="heroVignette" class="hero-featured-vignette"></div>
       </div>
 
-      <div id="heroCaption" class="hero-caption">
-        <p class="font-mono-tech text-[11px] uppercase tracking-[0.28em] text-[#c59b6d] mb-1.5">
-          Массив дерева · Латунь · Воронёная сталь
-        </p>
-        <p class="font-editorial italic text-xl text-zinc-200">
-          Листайте вниз, чтобы войти в экспозицию
-        </p>
-        <div class="w-px h-7 bg-gradient-to-b from-[#c59b6d] to-transparent mx-auto mt-3"></div>
-      </div>
+          <div id="heroCaption" class="hero-caption">
+      <p class="font-mono-tech text-[11px] uppercase tracking-[0.28em] text-[#c59b6d] mb-1.5">
+        Мастерская PANNOREZ · Москва
+      </p>
+      <p class="font-editorial italic text-xl text-zinc-200">
+        Резные панно из массива дерева и металла
+      </p>
+      <div class="w-px h-7 bg-gradient-to-b from-[#c59b6d] to-transparent mx-auto mt-3"></div>
     </div>
   </section>
 
@@ -118,7 +152,7 @@
 
     <div class="max-w-7xl mx-auto w-full px-6 md:px-12 mt-4 flex items-center justify-between">
       <div class="font-mono-tech text-xs text-zinc-500">
-        <span id="ribbonCounter" class="text-[#f4f3f1]">01</span> / 07
+        <span id="ribbonCounter" class="text-[#f4f3f1]">01</span> / <span id="ribbonTotal">07</span>
       </div>
 
       <div class="flex items-center gap-3">
@@ -151,9 +185,9 @@
     <h3>Дальше — целое</h3>
     <p class="scattered-cta__sub">Полный каталог и живой разговор о вашем пространстве.</p>
     <div class="scattered-cta__buttons">
-      <button id="seeAllBtn" type="button" class="scattered-cta__btn scattered-cta__btn--primary">
-        Посмотреть все работы
-      </button>
+      <a href="works.html" class="scattered-cta__btn scattered-cta__btn--primary" style="text-decoration: none; display: inline-block;">
+          Посмотреть все работы
+        </a>
       <button id="requestCallBtn" type="button" class="scattered-cta__btn scattered-cta__btn--ghost">
         Оставить заявку на звонок
       </button>
@@ -228,7 +262,7 @@
         </div>
 
         <div class="pt-6 mt-6 border-t border-white/10">
-          <button id="modalInquireBtn" type="button" class="w-full py-3.5 px-4 rounded-full bg-[#f4f3f1] hover:bg-[#c59b6d] text-[#09090b] font-mono-tech font-medium text-xs uppercase tracking-wider transition cursor-pointer">
+          <button id="modalInquireBtn" type="button" data-drawer-open class="w-full py-3.5 px-4 rounded-full bg-[#f4f3f1] hover:bg-[#c59b6d] text-[#09090b] font-mono-tech font-medium text-xs uppercase tracking-wider transition cursor-pointer">
             Обсудить это панно
           </button>
         </div>
@@ -246,5 +280,6 @@
   <script src="js/scattered.js"></script>
   <script src="js/hero.js"></script>
   <script src="js/main.js"></script>
+    <script src="js/theme.js"></script>
 </body>
 </html>

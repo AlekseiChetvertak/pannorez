@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Все работы — PANNOREZ · Резные панно из дерева и металла</title>
+  <meta name="description" content="Каталог работ мастерской PANNOREZ — резные панно из массива дерева и металла." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/gallery.css" />
+</head>
+<body class="gallery-page">
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Переключить тему">◐</button>
+
+    <!-- Anti-FOUC: ставим тему до рендера -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var system = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.dataset.theme = saved || system;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: 'var(--bg-obsidian)',
+            surface: 'var(--surface-dark)',
+            deep: 'var(--surface-deep)',
+            ink: 'var(--text-alabaster)',
+            soft: 'var(--text-soft)',
+            muted: 'var(--text-muted)',
+            accent: 'var(--accent-bronze)',
+            line: 'var(--border-subtle)',
+            faint: 'var(--faint)',
+            faint2: 'var(--faint-2)',
+            faint3: 'var(--faint-3)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Header -->
+  <header class="gallery-header">
+    <a href="index.html" class="gallery-logo">PANNOREZ</a>
+    <a href="index.html" class="gallery-back">← На главную</a>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="gallery-hero">
+      <span class="gallery-eyebrow">Каталог</span>
+      <h1>Все работы</h1>
+      <p>Полная коллекция резных панно из массива дерева и металла. Каждая работа — в единственном экземпляре.</p>
+    </section>
+
+    <!-- Controls -->
+    <section class="gallery-controls">
+      <div id="galleryFilters" class="gallery-filters"></div>
+      <span id="galleryCount" class="gallery-count"></span>
+    </section>
+
+    <!-- Grid -->
+    <section id="galleryGrid" class="gallery-grid"></section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="gallery-footer">
+    © 2026 PANNOREZ · РУЧНАЯ РЕЗЬБА · МАССИВ · МЕТАЛЛ
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="galleryLightbox" class="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Просмотр работы">
+    <button id="galleryLightboxClose" class="gallery-lightbox__close" type="button" aria-label="Закрыть">✕</button>
+    <div class="gallery-lightbox__inner">
+      <div class="gallery-lightbox__image">
+        <img id="galleryLbImage" src="" alt="" />
+      </div>
+      <div class="gallery-lightbox__info">
+        <div>
+          <div id="galleryLbSeries" class="gallery-lightbox__series"></div>
+          <h3 id="galleryLbTitle" class="gallery-lightbox__title"></h3>
+          <p id="galleryLbSpecs" class="gallery-lightbox__specs"></p>
+          <p id="galleryLbDesc" class="gallery-lightbox__desc"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts: data → scattered (для SCATTERED_ARTWORKS) → gallery -->
+  <script src="js/data.js"></script>
+  <script src="js/series-data.js"></script>
+  <script src="js/scattered.js"></script>
+  <script src="js/gallery.js"></script>
+
+  <script src="js/theme.js"></script>
+</body>
+</html>

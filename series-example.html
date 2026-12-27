@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Серия — PANNOREZ</title>
+  <meta name="description" content="Серия работ мастерской PANNOREZ — резные панно из массива дерева и металла." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/series.css" />
+</head>
+
+  <!-- Anti-FOUC: ставим тему до рендера -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var system = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.dataset.theme = saved || system;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: 'var(--bg-obsidian)',
+            surface: 'var(--surface-dark)',
+            deep: 'var(--surface-deep)',
+            ink: 'var(--text-alabaster)',
+            soft: 'var(--text-soft)',
+            muted: 'var(--text-muted)',
+            accent: 'var(--accent-bronze)',
+            line: 'var(--border-subtle)',
+            faint: 'var(--faint)',
+            faint2: 'var(--faint-2)',
+            faint3: 'var(--faint-3)'
+          }
+        }
+      }
+    };
+  </script>
+
+<!--
+  ШАБЛОН СТРАНИЦЫ СЕРИИ.
+
+  Чтобы сделать новую серию:
+    1. Скопируй этот файл → например, series-ikony.html
+    2. Поменяй data-series-slug ниже на slug новой серии
+    3. Добавь серию в js/series-data.js под тем же slug
+    4. Готово
+
+  Этот файл — пример для серии "goroda".
+-->
+<body class="series-page" data-series-slug="goroda">
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Переключить тему">◐</button>
+
+  <!-- Header -->
+  <header class="series-header">
+    <a href="index.html" class="series-logo">PANNOREZ</a>
+    <a href="works.html" class="series-back">← Все работы</a>
+  </header>
+
+  <main>
+    <!-- Hero серии -->
+    <section class="series-hero">
+      <span id="seriesEyebrow" class="series-hero__eyebrow">Серия</span>
+      <h1 id="seriesName" class="series-hero__title"></h1>
+      <p id="seriesSubtitle" class="series-hero__subtitle"></p>
+      <p id="seriesConcept" class="series-hero__concept"></p>
+
+      <div class="series-hero__meta">
+        <div class="series-hero__meta-item">
+          <span class="series-hero__meta-label">Материалы</span>
+          <span id="seriesMaterials" class="series-hero__meta-value"></span>
+        </div>
+        <div class="series-hero__meta-item">
+          <span class="series-hero__meta-label">Годы</span>
+          <span id="seriesYear" class="series-hero__meta-value"></span>
+        </div>
+        <div class="series-hero__meta-item">
+          <span class="series-hero__meta-label">В серии</span>
+          <span id="seriesCount" class="series-hero__meta-value"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Работы серии -->
+    <section id="seriesWorks" class="series-works"></section>
+
+    <!-- CTA -->
+    <section id="seriesCta" class="series-cta"></section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="series-footer">
+    © 2026 PANNOREZ · РУЧНАЯ РЕЗЬБА · МАССИВ · МЕТАЛЛ
+  </footer>
+
+  <!-- Scripts: data (generateTexture) → series-data → series -->
+  <script src="js/data.js"></script>
+  <script src="js/series-data.js"></script>
+  <script src="js/series.js"></script>
+  <script src="js/theme.js"></script>
+</body>
+</html>

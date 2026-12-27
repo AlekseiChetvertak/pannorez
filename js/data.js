@@ -5,6 +5,10 @@
 (function () {
   'use strict';
 
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+  }
+
   const ARTWORKS = [
     {
       id: 0,

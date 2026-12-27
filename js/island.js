@@ -34,18 +34,32 @@
 
   closeDrawerBtn.addEventListener('click', closeIslandDrawer);
 
-  copyEmailBtn.addEventListener('click', () => {
-    const tempInput = document.createElement('input');
-    tempInput.value = 'studio@pannorez.art';
-    document.body.appendChild(tempInput);
-    tempInput.select();
-    document.execCommand('copy');
-    document.body.removeChild(tempInput);
+copyEmailBtn.addEventListener('click', async () => {
+    const email = 'studio@pannorez.art';
 
-    copyEmailLabel.textContent = 'Скопировано ✓';
-    setTimeout(() => {
-      copyEmailLabel.textContent = 'studio@pannorez.art';
-    }, 2000);
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(email);
+      } else {
+        // Fallback для старых браузеров / не-HTTPS
+        const tempInput = document.createElement('input');
+        tempInput.value = email;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+      }
+
+      copyEmailLabel.textContent = 'Скопировано ✓';
+      setTimeout(() => {
+        copyEmailLabel.textContent = email;
+      }, 2000);
+    } catch (err) {
+      // Если совсем не удалось — хотя бы показываем email крупнее
+      copyEmailLabel.textContent = email;
+    }
   });
 
   window.PANNOREZ = window.PANNOREZ || {};

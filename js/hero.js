@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  gsap.registerPlugin(ScrollTrigger);
+  //gsap.registerPlugin(ScrollTrigger);
 
   const ARTWORKS = window.PANNOREZ.ARTWORKS;
 
@@ -41,31 +41,46 @@
   gsap.set(satellites[2], { x: -210, y:  130, rotation:   7, opacity: 0 });
   gsap.set(satellites[3], { x:  225, y:  120, rotation:  -8, opacity: 0 });
 
-  // ---------- Интро-таймлайн ----------
-  const introTl = gsap.timeline({ defaults: { ease: "power3.out" } });
+    // ---------- Интро-таймлайн ----------
+  const prefersReducedMotion =
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  introTl.to(brandChars, {
-      opacity: 1, y: 0, duration: 0.9, stagger: 0.045
-    }, 0.15)
-    .to(satellites, {
-      x: 0, y: 0, opacity: 0.9, duration: 1.2, stagger: 0.07
-    }, 0.32)
-    .to(heroFeatured, {
-      opacity: 1, scale: 0.88, y: 0, duration: 1.1
-    }, 0.38)
-    .to(satellites, {
-      opacity: 0, scale: 1.22, duration: 0.85, ease: "power2.inOut"
-    }, 1.7)
-    .to(heroFeatured, {
-      width: "100vw", height: "100vh", borderRadius: "0px", scale: 1,
-      duration: 1.2, ease: "expo.inOut"
-    }, 1.75)
-    .to(heroVignette, {
-      opacity: 1, duration: 1.0
-    }, 1.95)
-    .to(heroCaption, {
-      opacity: 1, y: -6, duration: 0.75
-    }, 2.35);
+  if (prefersReducedMotion) {
+    // Без анимации — сразу в конечное состояние
+    gsap.set(brandChars, { opacity: 1, y: 0 });
+    gsap.set(heroFeatured, {
+      opacity: 1, scale: 1, width: "100vw", height: "100vh",
+      borderRadius: "0px", y: 0
+    });
+    gsap.set(heroVignette, { opacity: 1 });
+    gsap.set(heroCaption, { opacity: 1, y: -6 });
+  } else {
+    const introTl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+    introTl.to(brandChars, {
+        opacity: 1, y: 0, duration: 0.9, stagger: 0.045
+      }, 0.15)
+      .to(satellites, {
+        x: 0, y: 0, opacity: 0.9, duration: 1.2, stagger: 0.07
+      }, 0.32)
+      .to(heroFeatured, {
+        opacity: 1, scale: 0.88, y: 0, duration: 1.1
+      }, 0.38)
+      .to(satellites, {
+        opacity: 0, scale: 1.22, duration: 0.85, ease: "power2.inOut"
+      }, 1.7)
+      .to(heroFeatured, {
+        width: "100vw", height: "100vh", borderRadius: "0px", scale: 1,
+        duration: 1.2, ease: "expo.inOut"
+      }, 1.75)
+      .to(heroVignette, {
+        opacity: 1, duration: 1.0
+      }, 1.95)
+      .to(heroCaption, {
+        opacity: 1, y: -6, duration: 0.75
+      }, 2.35);
+  }
+
 
   // ---------- Scroll-морфинг в Dynamic Island ----------
   const isMobile = () => window.innerWidth < 640;

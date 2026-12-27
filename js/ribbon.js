@@ -9,6 +9,7 @@
   const ribbonViewport = document.getElementById('ribbonViewport');
   const ribbonTrack    = document.getElementById('ribbonTrack');
   const ribbonCounter  = document.getElementById('ribbonCounter');
+  const ribbonTotal    = document.getElementById('ribbonTotal');
   const ribbonPrevBtn  = document.getElementById('ribbonPrevBtn');
   const ribbonNextBtn  = document.getElementById('ribbonNextBtn');
 
@@ -27,7 +28,7 @@
       </div>
       <div class="panel-plaque">
         <div class="flex items-center justify-between font-mono-tech text-[11px] text-[#c59b6d] mb-1">
-          <span>${art.num} / 07</span>
+          <span>${art.num} / ${ARTWORKS.length}</span>
           <span>${art.dimensions}</span>
         </div>
         <h3 class="font-syne text-lg font-bold text-[#f4f3f1] leading-snug">${art.title}</h3>
@@ -60,6 +61,9 @@
   });
 
   // ---------- Физика ленты ----------
+const prefersReducedMotion =
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   const ribbonState = {
     currentX: 0,
     targetX: 0,
@@ -70,7 +74,7 @@
     dragStartTargetX: 0,
     dragMoved: 0,
     autoDirection: -1,
-    autoSpeed: 0.45
+    autoSpeed: prefersReducedMotion ? 0 : 0.45
   };
 
   function recalcBounds() {
@@ -80,8 +84,15 @@
     ribbonState.targetX = Math.max(-ribbonState.maxScroll, Math.min(0, ribbonState.targetX));
   }
 
-  window.addEventListener('resize', recalcBounds);
-  recalcBounds();
+window.addEventListener('resize', recalcBounds);
+recalcBounds();
+
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(recalcBounds);
+}
+  if (ribbonTotal) {
+  ribbonTotal.textContent = String(ARTWORKS.length).padStart(2, '0');
+}
 
   // ---------- Drag ----------
   ribbonViewport.addEventListener('pointerdown', (e) => {
@@ -116,7 +127,11 @@
 
   // ---------- Prev / Next ----------
   function stepRibbon(direction) {
-    const stepSize = window.innerWidth < 768 ? 336 : 376;
+    const first = panelElements[0];
+    const second = panelElements[1];
+    const stepSize = (first && second)
+      ? second.getBoundingClientRect().left - first.getBoundingClientRect().left
+      : (first ? first.offsetWidth : 336);
     ribbonState.targetX = Math.max(
       -ribbonState.maxScroll,
       Math.min(0, ribbonState.targetX - direction * stepSize)

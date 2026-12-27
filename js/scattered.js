@@ -209,4 +209,6 @@
       closeAllWorks();
     }
   });
+  window.PANNOREZ = window.PANNOREZ || {};
+  window.PANNOREZ.SCATTERED_ARTWORKS = SCATTERED_ARTWORKS;
 })();
