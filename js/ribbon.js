@@ -27,12 +27,12 @@
         <div class="panel-sheen"></div>
       </div>
       <div class="panel-plaque">
-        <div class="flex items-center justify-between font-mono-tech text-[11px] text-[#c59b6d] mb-1">
+        <div class="flex items-center justify-between font-mono-tech text-[11px] text-accent mb-1">
           <span>${art.num} / ${ARTWORKS.length}</span>
           <span>${art.dimensions}</span>
         </div>
-        <h3 class="font-syne text-lg font-bold text-[#f4f3f1] leading-snug">${art.title}</h3>
-        <p class="font-editorial italic text-base text-zinc-400">${art.materials}</p>
+        <h3 class="font-syne text-lg font-bold text-ink leading-snug">${art.title}</h3>
+        <p class="font-editorial italic text-base text-muted">${art.materials}</p>
       </div>
     `;
 

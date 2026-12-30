@@ -911,7 +911,55 @@ body {
 }
 .theme-toggle:hover { transform: scale(1.06); }
 
-/* В светлой теме brand-shell без difference */
-[data-theme="light"] .brand-morph-shell {
-  mix-blend-mode: normal;
+/* В светлой теме: интро использует difference с белым текстом
+   (на светлом фоне даёт тёмный, на тёмных картинках — светлый),
+   а островок — обычный тёмный текст на светлой плашке */
+[data-theme="light"] .brand-morph-shell:not(.is-island) .brand-title {
+  color: #ffffff;
+}
+
+
+/* =========================================================
+   DRAWER — перекрытие Tailwind-классов под тему
+   (в HTML остались захардкоженные цвета тёмной темы)
+   ========================================================= */
+.island-expanded-drawer {
+  color: var(--text-alabaster);
+}
+
+.island-expanded-drawer #drawerContextNote {
+  color: var(--text-soft);
+}
+
+.island-expanded-drawer #closeDrawerBtn {
+  color: var(--text-muted);
+  background: var(--faint);
+}
+.island-expanded-drawer #closeDrawerBtn:hover {
+  color: var(--text-alabaster);
+  background: var(--faint-2);
+}
+
+/* Заголовок «Мастерская PANNOREZ» — бронза */
+.island-expanded-drawer > div:first-child > span {
+  color: var(--accent-bronze);
+}
+
+/* Telegram — primary CTA: в тёмной теме светлая, в светлой — тёмная */
+.island-expanded-drawer a[href*="t.me"] {
+  background: var(--text-alabaster);
+  color: var(--bg-obsidian);
+}
+.island-expanded-drawer a[href*="t.me"]:hover {
+  background: var(--accent-bronze);
+}
+
+/* Email — вторичная кнопка */
+.island-expanded-drawer #copyEmailBtn {
+  background: var(--faint);
+  border-color: var(--border-subtle);
+  color: var(--text-soft);
+}
+.island-expanded-drawer #copyEmailBtn:hover {
+  background: var(--faint-2);
 }
