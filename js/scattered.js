@@ -9,13 +9,13 @@
 
   // ---------- 7 новых работ (текстуры генерируются лениво) ----------
   const SCATTERED_ARTWORKS = [
-    { num: "08", title: "Пепел",        materials: "Обожжённый ясень, окисленное серебро", dimensions: "175 × 120 × 6 см",   style: "moon-phases" },
-    { num: "09", title: "Гравитация",   materials: "Морёный дуб, латунь",                  dimensions: "140 × 140 × 7 см",   style: "orbital" },
-    { num: "10", title: "Разлом",       materials: "Термоясень, воронёная сталь",          dimensions: "200 × 100 × 5.5 см", style: "fault-lines" },
-    { num: "11", title: "Ночное поле",  materials: "Чёрный орех, сусальное золото",        dimensions: "160 × 120 × 6 см",   style: "starfield" },
-    { num: "12", title: "Пульс",        materials: "Дуб, патинированная медь",             dimensions: "180 × 110 × 7 см",   style: "wavelength" },
-    { num: "13", title: "Слой",         materials: "Карагач, кованое железо",              dimensions: "150 × 150 × 8 см",   style: "slab" },
-    { num: "14", title: "Вложенность",  materials: "Старый дуб, бронза",                   dimensions: "190 × 130 × 6 см",   style: "nested" }
+    { num: "08", title: "Пепел",        materials: "Обожжённый ясень, окисленное серебро", dimensions: "175 × 120 × 6 см",   imageUrl: "assets/works/008-md.webp" },
+    { num: "09", title: "Гравитация",   materials: "Морёный дуб, латунь",                  dimensions: "140 × 140 × 7 см",   imageUrl: "assets/works/009-md.webp" },
+    { num: "10", title: "Разлом",       materials: "Термоясень, воронёная сталь",          dimensions: "200 × 100 × 5.5 см", imageUrl: "assets/works/010-md.webp"},
+    { num: "11", title: "Ночное поле",  materials: "Чёрный орех, сусальное золото",        dimensions: "160 × 120 × 6 см",   imageUrl: "assets/works/011-md.webp" },
+    { num: "12", title: "Пульс",        materials: "Дуб, патинированная медь",             dimensions: "180 × 110 × 7 см",   imageUrl: "assets/works/012-md.webp"},
+    { num: "13", title: "Слой",         materials: "Карагач, кованое железо",              dimensions: "150 × 150 × 8 см",   imageUrl: "assets/works/013-md.webp"},
+    { num: "14", title: "Вложенность",  materials: "Старый дуб, бронза",                   dimensions: "190 × 130 × 6 см",   imageUrl: "assets/works/014-md.webp"}
   ];
 
   // ---------- Сценарий: чередование мотто и работ ----------

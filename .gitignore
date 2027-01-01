@@ -1,2 +1,6 @@
-works-raw/
+/works-raw/
+/works/
+/node_modules/
+/_trash/
+/works-backup/
 .DS_Store

@@ -18,7 +18,7 @@
       materials: "Обожжённый дуб, латунь",
       dimensions: "190 × 130 × 7 см",
       desc: "Радиальная ручная резьба по глубоко обожжённому массиву дуба с инкрустацией диска из тёплой брашированной латуни.",
-      style: "radial-brass"
+      imageUrl: "assets/works/001-md.webp"
     },
     {
       id: 1,
@@ -28,7 +28,7 @@
       materials: "Морёный ясень, воронёная сталь",
       dimensions: "220 × 110 × 6 см",
       desc: "Вертикальные каньоны, выбранные стамеской вручную, рассечены диагональной вставкой из холодной стали.",
-      style: "vertical-steel"
+      imageUrl: "assets/works/002-md.webp"
     },
     {
       id: 2,
@@ -38,7 +38,7 @@
       materials: "Карагач, патинированная медь",
       dimensions: "160 × 160 × 8 см",
       desc: "Слоистый рельеф, передающий фактуру застывшей лавы и древесной коры, с медным ядром в центре композиции.",
-      style: "strata-copper"
+      imageUrl: "assets/works/003-md.webp"
     },
     {
       id: 3,
@@ -48,7 +48,7 @@
       materials: "Термоясень, чернёная бронза",
       dimensions: "200 × 95 × 5.5 см",
       desc: "Ритмичные ступенчатые грани, создающие жёсткую графику светотени при боковом архитектурном освещении.",
-      style: "totem-bronze"
+      imageUrl: "assets/works/004-md.webp"
     },
     {
       id: 4,
@@ -58,7 +58,7 @@
       materials: "Дуб Якисуги, титан",
       dimensions: "185 × 125 × 6.5 см",
       desc: "Волнообразная выборка массива с металлическим гребнем, переливающимся холодным серебром.",
-      style: "waves-titanium"
+      imageUrl: "assets/works/005-md.webp"
     },
     {
       id: 5,
@@ -68,7 +68,7 @@
       materials: "Орех, кованое железо",
       dimensions: "150 × 150 × 9 см",
       desc: "Контраст бархатного тёмного ореха и грубой фактуры кованого железа с глубокими кратерами.",
-      style: "crater-iron"
+      imageUrl: "assets/works/006-md.webp"
     },
     {
       id: 6,
@@ -78,7 +78,7 @@
       materials: "Старый дуб, сусальная латунь",
       dimensions: "210 × 140 × 6 см",
       desc: "Архитектурное панно с глубокими концентрическими бороздами и золотистыми прожилками металла.",
-      style: "grid-gold"
+      imageUrl: "assets/works/007-md.webp"
     }
   ];
 
@@ -291,9 +291,11 @@
     return canvas.toDataURL('image/jpeg', 0.9);
   }
 
-  // Предгенерируем и кэшируем все текстуры при старте
+   // Предгенерируем и кэшируем все текстуры при старте (только если imageUrl не задан)
   ARTWORKS.forEach((art) => {
-    art.imageUrl = generateCachedTexture(art.style, 720, 960);
+    if (!art.imageUrl && art.style) {
+      art.imageUrl = generateCachedTexture(art.style, 720, 960);
+    }
   });
 
   window.PANNOREZ = window.PANNOREZ || {};

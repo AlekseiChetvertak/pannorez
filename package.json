@@ -1,0 +1,23 @@
+{
+  "name": "pannorezdev",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AlekseiChetvertak/pannorez.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/AlekseiChetvertak/pannorez/issues"
+  },
+  "homepage": "https://github.com/AlekseiChetvertak/pannorez#readme",
+  "description": "",
+  "dependencies": {
+    "sharp": "^0.35.6"
+  }
+}
